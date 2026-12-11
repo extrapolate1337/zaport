@@ -6,7 +6,8 @@
 #  Поддержка: systemd, OpenRC, runit, dinit, s6
 # ============================================================
 
-PORT="/home/soufiw/Documents/GitHub/zaport"
+# папка определяется по расположению скрипта — работает у любого пользователя
+PORT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Ссылка на репозиторий для обновления
 REPO_URL="https://github.com/extrapolate1337/zaport"
 CONF="$PORT/conf.env"
@@ -213,7 +214,10 @@ uninstall_zapret() {
   ( cd "$PORT" && ./service.sh service remove ) 2>/dev/null
   svc_ctl stop 2>/dev/null
   [ "$INIT_SYS" = systemd ] && { rm -f "$UNIT"; systemctl daemon-reload; }
-  rm -f /usr/local/bin/zapret /home/soufiw/.local/bin/zapret
+  rm -f /usr/local/bin/zapret
+  # убрать враппер из ~/.local/bin реального пользователя (не root)
+  REAL_HOME=$(getent passwd "${SUDO_USER:-$USER}" | cut -d: -f6)
+  [ -n "$REAL_HOME" ] && rm -f "$REAL_HOME/.local/bin/zapret"
   ask "Удалить также старый запрет в /opt/zapret? [y/N]: " b
   if [[ "$b" =~ ^[Yy]$ ]]; then
     if [ "$INIT_SYS" = systemd ]; then

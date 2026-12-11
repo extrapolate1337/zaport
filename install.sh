@@ -8,7 +8,10 @@ set -e
 # Репозиторий проекта:
 REPO_URL="https://github.com/extrapolate1337/zaport"
 
-DIR="$HOME/zaport"
+# папка реального пользователя (даже если запущено через sudo)
+REAL_USER="${SUDO_USER:-$USER}"
+REAL_HOME=$(getent passwd "$REAL_USER" | cut -d: -f6)
+DIR="$REAL_HOME/zaport"
 
 for cmd in git curl; do
   command -v "$cmd" >/dev/null 2>&1 || { echo "Нужен $cmd — установи его сначала."; exit 1; }
