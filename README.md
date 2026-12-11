@@ -11,7 +11,9 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/extrapolate1337/zaport/m
 
 Скрипт сам: скачает стратегии и движок, создаст конфиг, выключит старый запрет (если был), поставит сервис с автозапуском и создаст команду `zapret`.
 
-Нужны: `git`, `curl`, `nftables`, systemd.
+Нужны: `git`, `curl`, `nftables` или `iptables`.
+Системы инициализации: **systemd, OpenRC, runit, dinit, s6** — определяется автоматически.
+Движок `nfqws` скачивается готовым бинарником (glibc): Ubuntu, Debian, Arch, Fedora, openSUSE и т.п. На Alpine (musl) потребуется сборка из исходников.
 
 ## Использование
 

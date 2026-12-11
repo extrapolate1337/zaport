@@ -32,7 +32,7 @@ if [ ! -f conf.env ]; then
   echo "==> Конфиг создан: стратегия general.bat, интерфейс $IFACE"
 fi
 
-if [ -f /usr/lib/systemd/system/zapret.service ]; then
+if command -v systemctl >/dev/null 2>&1 && [ -f /usr/lib/systemd/system/zapret.service ]; then
   echo "==> Выключаю старый запрет (чтобы не мешал)..."
   sudo systemctl disable --now zapret.service zapret-list-update.timer 2>/dev/null || true
 fi
