@@ -6,8 +6,8 @@
 # ============================================================
 
 PORT="/home/soufiw/Documents/GitHub/zaport"
-# Ссылка на репозиторий для обновления (вставь свою после публикации)
-REPO_URL="https://github.com/USER/zaport"
+# Ссылка на репозиторий для обновления
+REPO_URL="https://github.com/extrapolate1337/zaport"
 CONF="$PORT/conf.env"
 SVC="zapret_discord_youtube"
 UNIT="/etc/systemd/system/$SVC.service"

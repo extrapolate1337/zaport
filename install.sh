@@ -1,12 +1,12 @@
 #!/bin/bash
 # ============================================================
 #  Установка Запрета одной командой (curl):
-#  bash -c "$(curl -fsSL https://raw.githubusercontent.com/USER/REPO/main/install.sh)"
+#  bash -c "$(curl -fsSL https://raw.githubusercontent.com/extrapolate1337/zaport/main/install.sh)"
 # ============================================================
 set -e
 
-# ВСТАВЬ СЮДА ССЫЛКУ НА СВОЙ РЕПОЗИТОРИЙ:
-REPO_URL="https://github.com/USER/zaport"
+# Репозиторий проекта:
+REPO_URL="https://github.com/extrapolate1337/zaport"
 
 DIR="$HOME/zaport"
 

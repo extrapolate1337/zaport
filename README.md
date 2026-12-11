@@ -6,10 +6,8 @@ Linux-порт виндового [zapret-discord-youtube](https://github.com/Fl
 ## Установка (одна команда)
 
 ```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/USER/REPO/main/install.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/extrapolate1337/zaport/main/install.sh)"
 ```
-
-> Замени `USER/REPO` на ссылку своего репозитория (и в `install.sh` в переменной `REPO_URL`).
 
 Скрипт сам: скачает стратегии и движок, создаст конфиг, выключит старый запрет (если был), поставит сервис с автозапуском и создаст команду `zapret`.
 
@@ -43,7 +41,7 @@ zapret → 2 → 3
 ## Ручная установка
 
 ```bash
-git clone https://github.com/USER/zaport.git ~/zaport
+git clone https://github.com/extrapolate1337/zaport.git ~/zaport
 cd ~/zaport
 bash install.sh
 ```
